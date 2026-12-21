@@ -1,0 +1,32 @@
+# RTL library manifest: one line per cell. rtl.sh reads this file.
+# target	library	top	testbench	layout	transistors	inputs	outputs	function
+cmos/inv	NOT_CMOS	inv	inv_tb	yes	2	a	y	inverter
+cmos/nand2	NAND_CMOS	nand2	nand2_tb	yes	4	a b	y	2-input NAND
+cmos/nor2	NOR_CMOS	nor2	nor2_tb	yes	4	a b	y	2-input NOR
+cmos/and2	AND_CMOS	and2	and2_tb	yes	6	a b	y	2-input AND = nand2 + inv
+cmos/or2	OR_CMOS	or2	or2_tb	yes	6	a b	y	2-input OR = nor2 + inv
+cmos/xor2	XOR_CMOS	xor2	xor2_tb	yes	16	a b	y	2-input XOR = 4 x nand2
+cmos/xnor2	XNOR_CMOS	xnor2	xnor2_tb	yes	16	a b	y	2-input XNOR = 4 x nor2
+cmos/dlatch	DLATCH_CMOS	dlatch	dlatch_tb	yes	16	d clk	q qb	gated D latch = 4 x nand2
+tgate/inv	INV_TG	inv_tg	inv_tb	no	6	a	y	inverter, 2 TGs from the rails
+tgate/and2	AND_TG	and_tg	and_tb	no	6	a b	y	2-input AND, TG 2:1 mux
+tgate/or2	OR_TG	or_tg	or_tb	no	6	a b	y	2-input OR, TG 2:1 mux
+tgate/nand2	NAND_TG	nand_tg	nand_tb	no	8	a b	y	2-input NAND, TG 2:1 mux
+tgate/nor2	NOR_TG	nor_tg	nor_tb	no	8	a b	y	2-input NOR, TG 2:1 mux
+tgate/xor2	XOR_TG	xor_tg	xor_tb	no	8	a b	y	2-input XOR, TG 2:1 mux
+tgate/xnor2	XNOR_TG	xnor_tg	xnor_tb	no	8	a b	y	2-input XNOR, TG 2:1 mux
+tgate/half_adder	HA_TG	ha_tg	ha_tb	no	12	a b	sum carry	half adder, 2 inv + 4 tg
+tgate/full_adder	FA_TG	fa_tg	fa_tb	no	20	a b cin	sum cout	full adder, 4 inv + 6 tg
+tgate/half_subtractor	HS_TG	hs_tg	hs_tb	no	12	a b	diff borrow	half subtractor, 2 inv + 4 tg
+tgate/full_subtractor	FS_TG	fs_tg	fs_tb	no	20	a b bin	diff bout	full subtractor, 4 inv + 6 tg
+ptl/inv	INV_PT	inv_pt	inv_tb	no	9	a	y	inverter, nMOS pass + restoring buffer
+ptl/and2	AND_PT	and_pt	and_tb	no	9	a b	y	2-input AND, pass-transistor mux
+ptl/or2	OR_PT	or_pt	or_tb	no	9	a b	y	2-input OR, pass-transistor mux
+ptl/nand2	NAND_PT	nand_pt	nand_tb	no	11	a b	y	2-input NAND, pass-transistor mux
+ptl/nor2	NOR_PT	nor_pt	nor_tb	no	11	a b	y	2-input NOR, pass-transistor mux
+ptl/xor2	XOR_PT	xor_pt	xor_tb	no	11	a b	y	2-input XOR, pass-transistor mux
+ptl/xnor2	XNOR_PT	xnor_pt	xnor_tb	no	11	a b	y	2-input XNOR, pass-transistor mux
+ptl/half_adder	HA_PT	ha_pt	ha_tb	no	18	a b	sum carry	half adder, 2 inv + 4 pt + 2 rbuf
+ptl/full_adder	FA_PT	fa_pt	fa_tb	no	29	a b cin	sum cout	full adder, 4 inv + 6 pt + 3 rbuf
+ptl/half_subtractor	HS_PT	hs_pt	hs_tb	no	18	a b	diff borrow	half subtractor, 2 inv + 4 pt + 2 rbuf
+ptl/full_subtractor	FS_PT	fs_pt	fs_tb	no	29	a b bin	diff bout	full subtractor, 4 inv + 6 pt + 3 rbuf

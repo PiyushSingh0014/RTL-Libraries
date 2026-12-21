@@ -1,0 +1,8 @@
+# run output (rtl.sh writes these in the Virtuoso work folder)
+runs/
+*.log
+build_result.txt
+layout_result.txt
+*_sim/
+# old copies kept locally, not part of the library
+_archive/

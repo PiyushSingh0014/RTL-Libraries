@@ -1,0 +1,23 @@
+;; and2_sim.ocn
+;; transient simulation of AND_PT/and_tb, gpdk045 tt
+;;   terminal : virtuoso -nograph -replay and2_sim.ocn > sim.log 2>&1
+;;   CIW      : load("and2_sim.ocn")      runs and opens the waveform window
+
+simulator('spectre)
+design("AND_PT" "and_tb" "schematic")
+resultsDir(strcat(getWorkingDir() "/AND_PT_sim"))
+modelFile('("/home/install/FOUNDRY/analog/45nm/models/spectre/gpdk045.scs" "tt"))
+desVar("VDD" 1.0)
+desVar("tr"  20p)
+desVar("CL"  2f)
+temp(27)
+analysis('tran ?stop "40n" ?errpreset "moderate")
+save('all)
+run()
+selectResult('tran)
+printf("simulation done\n")
+
+if(isCallable('hiGraphicMode) && hiGraphicMode()
+  then plot(v("/a") v("/b") v("/y")
+            ?expr '("a" "b" "y"))
+  else exit())
